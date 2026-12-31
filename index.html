@@ -305,6 +305,9 @@ footer a:hover{text-decoration:underline}
               <input id="f-phone" name="phone" type="tel" autocomplete="tel" required>
             </label>
           </div>
+          <label for="f-city">City
+            <input id="f-city" name="city" autocomplete="address-level2" required>
+          </label>
           <label for="f-heard">How did you hear about us?
             <select id="f-heard" name="heard" required>
               <option value="">Choose one</option>
@@ -369,7 +372,7 @@ const ENDPOINT = "https://script.google.com/macros/s/AKfycbwcekHLIBhTvk_-mMHR-ST
   if (map[src.toLowerCase()]) document.getElementById("f-heard").value = map[src.toLowerCase()];
 
   const form = document.getElementById("interest"), err = document.getElementById("f-err"), btn = document.getElementById("f-btn");
-  const names = {"f-name":"your name","f-email":"your email","f-phone":"your phone or WhatsApp","f-heard":"how you heard about us"};
+  const names = {"f-name":"your name","f-email":"your email","f-phone":"your phone or WhatsApp","f-city":"your city","f-heard":"how you heard about us"};
   form.addEventListener("submit", async function(ev){
     ev.preventDefault(); err.hidden = true;
     const bad = [...form.querySelectorAll("[required]")].find(el => !el.checkValidity());
