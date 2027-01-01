@@ -16,7 +16,7 @@
    Each section sits on its own colour band so the page has rhythm. */
 :root{
   --cream:#f8f2e9; --white:#fffdf9; --peach:#fbe6d3; --sand:#f1e7da;
-  --teal:#1f5d5a; --teal-deep:#174845; --teal-soft:#dcebe8;
+  --teal:#1f5d5a; --teal-deep:#174845; --teal-soft:#dcebe8; --teal-text:#1f5d5a;
   --orange:#e2772d; --orange-deep:#c95f17; --saffron:#f2b33d; --rose:#c8506a;
   --ink:#2a2420; --muted:#665a51; --line:#e6d9c8;
   --serif:"Fraunces",Georgia,"Times New Roman",serif;
@@ -24,11 +24,11 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --cream:#1b1816; --white:#24201d; --peach:#33251b; --sand:#28231f;
-  --teal:#174a47; --teal-deep:#103633; --teal-soft:#1d3532;
+  --teal:#174a47; --teal-deep:#103633; --teal-soft:#1d3532; --teal-text:#9ad4cc;
   --ink:#f3ebe1; --muted:#bcaea1; --line:#3b342e; color-scheme:dark}}
 :root[data-theme="dark"]{
   --cream:#1b1816; --white:#24201d; --peach:#33251b; --sand:#28231f;
-  --teal:#174a47; --teal-deep:#103633; --teal-soft:#1d3532;
+  --teal:#174a47; --teal-deep:#103633; --teal-soft:#1d3532; --teal-text:#9ad4cc;
   --ink:#f3ebe1; --muted:#bcaea1; --line:#3b342e; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -132,7 +132,7 @@ nav .btn{padding:.7rem 1.25rem;font-size:.85rem;white-space:nowrap}
 .dl span+span{background:var(--teal)}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:1rem;counter-reset:s}
 .steps li{display:grid;grid-template-columns:2.4rem 1fr;gap:.85rem;counter-increment:s;align-items:start}
-.steps li::before{content:counter(s);width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal);font-weight:700}
+.steps li::before{content:counter(s);width:2.4rem;height:2.4rem;border-radius:50%;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-text);font-weight:700}
 .steps small{display:block;color:var(--muted)}
 form{display:grid;gap:1rem;background:var(--white);border-radius:26px;padding:clamp(1.3rem,4vw,2.2rem);box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(31,93,90,.45);border-top:5px solid var(--orange)}
 label{display:grid;gap:.35rem;font-weight:600;font-size:.95rem}
@@ -327,7 +327,7 @@ footer a:hover{text-decoration:underline}
           <button class="btn" type="submit" id="f-btn">Send</button>
           <p class="fine">We only use your details to contact you about Bhakti Academy.</p>
         </form>
-        <div class="done" id="f-done" hidden>
+        <div class="done" id="f-done" tabindex="-1" style="outline:none" hidden>
           <h3>Thank you, we got it.</h3>
           <p>Someone from our team will be in touch soon. If you'd like a head start, you can fill out the <a href="https://docs.google.com/forms/d/e/1FAIpQLSe-6XF0E434ntfg7a0lKlOzlaFXUKzeXGgr_vWFMVxcHgTmHA/viewform" target="_blank" rel="noopener">full application</a> now.</p>
         </div>
@@ -380,7 +380,7 @@ const ENDPOINT = "https://script.google.com/macros/s/AKfycbwcekHLIBhTvk_-mMHR-ST
     btn.disabled = true; btn.textContent = "Sending…";
     try {
       if (ENDPOINT) await fetch(ENDPOINT, {method:"POST", mode:"no-cors", body:new URLSearchParams(new FormData(form))});
-      form.hidden = true; document.getElementById("f-done").hidden = false;
+      form.hidden = true; const done = document.getElementById("f-done"); done.hidden = false; done.focus({preventScroll:true}); done.scrollIntoView({block:"center"});
     } catch(e) { err.textContent = "That didn't go through. Check your connection and press Send again."; err.hidden = false; }
     btn.disabled = false; btn.textContent = "Send";
   });
